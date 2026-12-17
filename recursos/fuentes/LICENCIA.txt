@@ -1,0 +1,4 @@
+Fraunces (Undercase Type, Phaedra Charles, Flavia Zimbardi) e Instrument Sans (Instrument)
+se distribuyen con la licencia SIL Open Font License 1.1: https://openfontlicense.org
+Ficheros obtenidos de Fontsource (paquetes @fontsource-variable/fraunces 5.3.2 e
+@fontsource-variable/instrument-sans 5.3.1), subconjuntos latin y latin-ext, eje de peso.
