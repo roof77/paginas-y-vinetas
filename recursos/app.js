@@ -1,7 +1,7 @@
 /* lecturas · cuadrícula con búsqueda, filtros, orden y carga por tandas.
    Los datos vienen de datos/lecturas.json (los genera el programa).
    Formato de cada lectura:
-     n número, s slug, t título, au autor principal, pe [[slug, nombre]...] personas,
+     n número, o orden de lectura, s slug, t título, au autor principal, pe [[slug, nombre]...] personas,
      ed [slug, nombre] editorial, g [[slug, nombre]...] géneros, y año, tp "l"/"c",
      vt "t"/"n"/"" tipo de valoración, vl etiqueta, vf clave de filtro, vv valor,
      pg páginas, im 1 si hay portada, se serie, b texto de búsqueda normalizado. */
@@ -19,11 +19,11 @@
   var ESCALA = ["No es para mí", "Pasable", "Entretenido", "Bien", "Muy bien",
                 "Recomendable", "Muy recomendable", "Imprescindible"];
   var ORDENES = {
-    recientes: function (a, b) { return b.n - a.n; },
-    antiguas: function (a, b) { return a.n - b.n; },
-    valoracion: function (a, b) { return (b.vv || -1) - (a.vv || -1) || b.n - a.n; },
-    paginas: function (a, b) { return (b.pg || -1) - (a.pg || -1) || b.n - a.n; },
-    titulo: function (a, b) { return a.t.localeCompare(b.t, "es", { sensitivity: "base" }) || b.n - a.n; }
+    recientes: function (a, b) { return b.o - a.o; },
+    antiguas: function (a, b) { return a.o - b.o; },
+    valoracion: function (a, b) { return (b.vv || -1) - (a.vv || -1) || b.o - a.o; },
+    paginas: function (a, b) { return (b.pg || -1) - (a.pg || -1) || b.o - a.o; },
+    titulo: function (a, b) { return a.t.localeCompare(b.t, "es", { sensitivity: "base" }) || b.o - a.o; }
   };
 
   var el = {
